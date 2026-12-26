@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(parlay_example LANGUAGES CXX)
+project(parlay_quicksort LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,8 +13,8 @@ FetchContent_Declare(parlaylib
 )
 FetchContent_MakeAvailable(parlaylib)
 
-add_executable(parlay_example main.cpp)
-target_link_libraries(parlay_example PRIVATE parlay)
+add_executable(quicksort main.cpp quicksort.cpp)
+target_link_libraries(quicksort PRIVATE parlay)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -27,9 +27,9 @@ if(BUILD_TESTING)
   set(INSTALL_GTEST OFF)
   FetchContent_MakeAvailable(googletest)
 
-  add_executable(example_tests tests/example.cpp)
-  target_link_libraries(example_tests PRIVATE GTest::gtest_main parlay)
+  add_executable(quicksort_tests tests/tests.cpp quicksort.cpp)
+  target_link_libraries(quicksort_tests PRIVATE GTest::gtest_main parlay)
 
   include(GoogleTest)
-  gtest_discover_tests(example_tests NO_PRETTY_TYPES)
+  gtest_discover_tests(quicksort_tests NO_PRETTY_TYPES)
 endif()
